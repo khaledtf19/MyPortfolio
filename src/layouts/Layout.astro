@@ -1,55 +1,36 @@
 ---
-import { ViewTransitions } from "astro:transitions";
-import Nav from "../components/Nav.astro";
-import Footer from "../components/footer.astro";
+import "../styles/global.css";
 
-export interface Props {
-  title: string;
+interface Props {
+  title?: string;
+  description?: string;
 }
 
-const { title } = Astro.props;
+const {
+  title = "Khaled Labeb",
+  description = "Software Engineer — TypeScript, React, Vue, Next.js, and Rust. Contributor to Oxc and Zed.",
+} = Astro.props;
 ---
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#1a1b26" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="generator" content={Astro.generator} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
     <title>{title}</title>
-    <ViewTransitions />
   </head>
-  <body
-    class="font-sans from-gray-900 via-[#300171] to-slate-900 bg-gradient-to-b"
-  >
-    <div
-      class="relative before:pointer-events-none before:absolute before:inset-0 before:block before:h-full before:w-screen before:bg-auto before:bg-repeat before:opacity-5 before:bg-[url('/pattern3.svg')]"
-    >
-      <Nav />
-      <main>
-        <div class="h-16"></div>
-        <slot />
-      </main>
-      <Footer />
+  <body class="min-h-screen bg-tn-bg text-tn-fg">
+    <div class="mx-auto max-w-2xl px-6 py-12 sm:py-16">
+      <slot />
     </div>
-    <style is:global>
-      @font-face {
-        font-family: "DistantGalaxy";
-        src: url("/fonts/DistantGalaxy.woff") format("woff");
-        font-weight: normal;
-        font-style: normal;
-        font-display: swap;
-      }
-      html {
-        scroll-behavior: smooth;
-        scroll-padding-top: 5rem;
-      }
-      body {
-        box-sizing: border-box;
-      }
-      a {
-      }
-    </style>
   </body>
 </html>

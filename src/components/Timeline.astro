@@ -1,0 +1,104 @@
+---
+interface Entry {
+  period: string;
+  role: string;
+  org: string;
+  location: string;
+  summary: string;
+  dot: string;
+  links?: { label: string; href: string }[];
+}
+
+const entries: Entry[] = [
+  {
+    period: "Aug 2024 – Present",
+    role: "Frontend Developer",
+    org: "Khabeer Group",
+    location: "Cairo",
+    dot: "bg-tn-green",
+    summary:
+      "Built an OpenAI clinical intake workflow (-80% manual entry), architected a Vue/Pinia/TypeScript UI library (-50% delivery time), and modernized legacy healthcare apps across Vue & Angular.",
+  },
+  {
+    period: "2025 – 2026",
+    role: "Open Source Contributor",
+    org: "Oxc & Zed",
+    location: "Rust",
+    dot: "bg-tn-purple",
+    summary:
+      "Implemented the react/hook-use-state lint rule in Rust for oxlint and fixed a Windows GPUI modal focus-theft bug in Zed.",
+    links: [
+      { label: "oxc#20986", href: "https://github.com/oxc-project/oxc/pull/20986" },
+      { label: "zed#55739", href: "https://github.com/zed-industries/zed/pull/55739" },
+    ],
+  },
+  {
+    period: "Jun – Jul 2024",
+    role: "Full-Stack Developer",
+    org: "Deez Discountz",
+    location: "US Contract",
+    dot: "bg-tn-blue",
+    summary:
+      "Engineered a Next.js, TypeScript, Prisma & Stripe e-commerce platform end to end with Zod validation and accessible Tailwind/shadcn UI; load-tested at 1,000+ concurrent users.",
+  },
+  {
+    period: "2018 – 2023",
+    role: "LL.B.",
+    org: "Benha University",
+    location: "Egypt",
+    dot: "bg-tn-comment",
+    summary:
+      "Bachelor of Laws while self-teaching full-stack TypeScript web development and Rust systems programming.",
+  },
+];
+---
+
+<section id="experience" class="space-y-4">
+  <h2 class="font-mono text-xs font-medium uppercase tracking-wider text-tn-blue">
+    experience
+  </h2>
+
+  <ol class="relative space-y-5 border-l border-tn-border pl-5">
+    {
+      entries.map((item) => (
+        <li class="relative">
+          <span
+            class:list={[
+              "absolute -left-[24.5px] top-[6px] h-2 w-2 rounded-full ring-4 ring-tn-bg",
+              item.dot,
+            ]}
+            aria-hidden="true"
+          />
+
+          <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5">
+            <p class="text-sm font-medium text-tn-fg">
+              {item.role}
+              <span class="text-tn-comment"> · </span>
+              <span class="text-tn-cyan">{item.org}</span>
+              <span class="text-xs font-normal text-tn-comment"> ({item.location})</span>
+            </p>
+            <time class="font-mono text-xs text-tn-comment">{item.period}</time>
+          </div>
+
+          <p class="mt-1 text-xs leading-relaxed text-tn-muted">
+            {item.summary}
+            {item.links && (
+              <span class="ml-1.5 inline-flex items-center gap-2 font-mono">
+                {item.links.map((link) => (
+                  <a
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-tn-purple underline decoration-tn-purple/40 underline-offset-3 transition-colors hover:text-tn-cyan hover:decoration-tn-cyan"
+                  >
+                    {link.label}
+                  </a>
+                ))}
+              </span>
+            )}
+          </p>
+        </li>
+      ))
+    }
+  </ol>
+</section>

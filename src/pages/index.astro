@@ -1,19 +1,92 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import Section from "../components/Section.astro";
-import Home from "../components/sections/Home.astro";
-import Projects from "../components/sections/Projects.astro";
-import Skills from "../components/sections/Skills.astro";
-import Contact from "../components/sections/Contact";
+import Timeline from "../components/Timeline.astro";
+import Skills from "../components/Skills.astro";
+import Projects from "../components/Projects.astro";
+
+const year = new Date().getFullYear();
 ---
 
-<Layout title="Khaled's portfolio">
-  <Section label="Home" name="home"><Home /></Section>
-  <Section label="Skills" justify="top" name="skills"><Skills /></Section>
-  <Section label="Projects" name="projects"><Projects /></Section>
-  <Section label="Contact" justify="bottom" name="contact">
-    <Contact client:load />
-  </Section>
-</Layout>
+<Layout>
+  <header class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-b border-tn-border/70 pb-5">
+    <div>
+      <h1 class="text-lg font-semibold tracking-tight text-tn-fg">
+        Khaled Labeb
+      </h1>
+      <p class="font-mono text-xs text-tn-comment">
+        Software Engineer · Cairo, EG
+      </p>
+    </div>
 
-<script lang="ts"></script>
+    <nav aria-label="Primary" class="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-xs text-tn-muted">
+      <a href="#experience" class="transition-colors hover:text-tn-blue">experience</a>
+      <a href="#skills" class="transition-colors hover:text-tn-blue">skills</a>
+      <a href="#projects" class="transition-colors hover:text-tn-blue">projects</a>
+      <span class="text-tn-border" aria-hidden="true">/</span>
+      <a
+        href="https://github.com/khaledtf19"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="transition-colors hover:text-tn-purple"
+      >github</a>
+      <a
+        href="https://www.linkedin.com/in/khaledtf19/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="transition-colors hover:text-tn-cyan"
+      >linkedin</a>
+      <a
+        href="mailto:khaledtf19@gmail.com"
+        class="transition-colors hover:text-tn-green"
+      >email</a>
+    </nav>
+  </header>
+
+  <main class="space-y-11 pt-8">
+    <p class="text-sm leading-relaxed text-tn-muted">
+      Full-stack &amp; systems engineer building production web apps with{" "}
+      <span class="text-tn-fg">TypeScript</span>,{" "}
+      <span class="text-tn-fg">React</span>,{" "}
+      <span class="text-tn-fg">Vue</span>, and{" "}
+      <span class="text-tn-fg">Next.js</span>, alongside{" "}
+      <span class="text-tn-orange">Rust</span> tooling, PostgreSQL job queues,
+      and native GPUI apps. Merged contributor to{" "}
+      <a
+        href="https://github.com/oxc-project/oxc/pull/20986"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-tn-cyan underline decoration-tn-cyan/40 underline-offset-3 transition-colors hover:decoration-tn-cyan"
+      >Oxc</a>{" "}
+      and{" "}
+      <a
+        href="https://github.com/zed-industries/zed/pull/55739"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-tn-purple underline decoration-tn-purple/40 underline-offset-3 transition-colors hover:decoration-tn-purple"
+      >Zed</a>.
+    </p>
+
+    <Timeline />
+    <Skills />
+    <Projects />
+  </main>
+
+  <footer class="mt-14 flex flex-wrap items-center justify-between gap-2 border-t border-tn-border/70 pt-5 font-mono text-xs text-tn-comment">
+    <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+      <a href="mailto:khaledtf19@gmail.com" class="transition-colors hover:text-tn-green">
+        khaledtf19@gmail.com
+      </a>
+      <a
+        href="https://github.com/khaledtf19"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="transition-colors hover:text-tn-fg"
+      >github.com/khaledtf19</a>
+    </div>
+    <p>
+      &copy; {year} · <span class="text-tn-orange">Astro</span> +{" "}
+      <span class="text-tn-teal">Tailwind</span> ·{" "}
+      <span class="text-tn-purple">Tokyo Night</span>
+    </p>
+  </footer>
+</Layout>

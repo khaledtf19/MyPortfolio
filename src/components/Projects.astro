@@ -1,0 +1,124 @@
+---
+interface Project {
+  name: string;
+  description: string;
+  stack: string;
+  langColor: string;
+  links: { label: string; href: string }[];
+}
+
+const projects: Project[] = [
+  {
+    name: "kh-workers",
+    description:
+      "Crash-safe, brokerless PostgreSQL background job queue in Rust with SKIP LOCKED CTE batching, LISTEN/NOTIFY wakeups, leased heartbeats, and kh-bench.",
+    stack: "Rust · Tokio · SQLx · PostgreSQL",
+    langColor: "text-tn-orange",
+    links: [{ label: "source", href: "https://github.com/khaledtf19/kh-workers" }],
+  },
+  {
+    name: "PopMax",
+    description:
+      "Keyboard-first native Windows app launcher with sub-ms fuzzy Start Menu search, pinned favorites, !bang shortcuts, and 21 themes.",
+    stack: "Rust · GPUI · Windows API",
+    langColor: "text-tn-orange",
+    links: [
+      { label: "live", href: "https://popmax.khaledtf19.workers.dev" },
+      { label: "source", href: "https://github.com/khaledtf19/popMax" },
+    ],
+  },
+  {
+    name: "Lox-lang",
+    description:
+      "Multi-phase tree-walking Lox interpreter in Rust: lexer, parser, static scope resolver, and lexical closures via Rc<RefCell<Environment>>.",
+    stack: "Rust · Compilers · AST",
+    langColor: "text-tn-orange",
+    links: [{ label: "source", href: "https://github.com/khaledtf19/lox-lang" }],
+  },
+  {
+    name: "Invoices",
+    description:
+      "End-to-end type-safe invoice management app with filtering and CRUD workflows.",
+    stack: "Next.js · TypeScript · tRPC · Prisma · PostgreSQL",
+    langColor: "text-tn-blue",
+    links: [
+      { label: "live", href: "https://invoices-dun.vercel.app/" },
+      { label: "source", href: "https://github.com/khaledtf19/invoices" },
+    ],
+  },
+  {
+    name: "Lposts2",
+    description:
+      "Full-stack real-time social platform with live WebSocket feed updates and decoupled NestJS backend.",
+    stack: "Next.js · NestJS · TypeScript · WebSockets · MongoDB",
+    langColor: "text-tn-blue",
+    links: [
+      { label: "live", href: "https://lposts2-frontend.vercel.app/" },
+      { label: "web", href: "https://github.com/khaledtf19/Lposts2--Frontend" },
+      { label: "api", href: "https://github.com/khaledtf19/Lposts2-Backend" },
+    ],
+  },
+];
+---
+
+<section id="projects" class="space-y-4">
+  <div class="flex items-baseline justify-between gap-4">
+    <h2 class="font-mono text-xs font-medium uppercase tracking-wider text-tn-blue">
+      projects
+    </h2>
+    <a
+      href="https://github.com/khaledtf19?tab=repositories"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="font-mono text-xs text-tn-comment transition-colors hover:text-tn-blue"
+    >
+      all repos ↗
+    </a>
+  </div>
+
+  <ul class="divide-y divide-tn-border/60">
+    {
+      projects.map((project) => (
+        <li class="py-3.5 first:pt-0 last:pb-0">
+          <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+            <div class="flex flex-wrap items-baseline gap-x-2.5">
+              <a
+                href={project.links[0].href}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-sm font-medium text-tn-fg transition-colors hover:text-tn-blue"
+              >
+                {project.name}
+              </a>
+              <span class:list={["font-mono text-[11px]", project.langColor]}>
+                {project.stack}
+              </span>
+            </div>
+
+            <div class="flex items-center gap-3 font-mono text-xs">
+              {project.links.map((link) => (
+                <a
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class:list={[
+                    "transition-colors",
+                    link.label === "live"
+                      ? "text-tn-green hover:text-tn-teal"
+                      : "text-tn-comment hover:text-tn-fg",
+                  ]}
+                >
+                  {link.label} ↗
+                </a>
+              ))}
+            </div>
+          </div>
+
+          <p class="mt-1 text-xs leading-relaxed text-tn-muted">
+            {project.description}
+          </p>
+        </li>
+      ))
+    }
+  </ul>
+</section>

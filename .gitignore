@@ -3,7 +3,6 @@ dist/
 
 # generated types
 .astro/
-.vercel
 
 # dependencies
 node_modules/
@@ -18,5 +17,6 @@ pnpm-debug.log*
 .env
 .env.production
 
-# macOS-specific files
+# OS
 .DS_Store
+Thumbs.db
